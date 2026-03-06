@@ -63,7 +63,7 @@ def accept_loop(sock):
 
 def main():
     sock = socket.socket()
-    sock.bind(("127.0.0.1", 443))
+    sock.bind(("127.0.0.1", 8080))
     sock.listen()
 
     t = threading.Thread(target=accept_loop, args=(sock,), daemon=True)
@@ -78,4 +78,5 @@ def main():
         sock.close()
 
 if __name__ == "__main__":
+
     main()
